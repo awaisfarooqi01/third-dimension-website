@@ -202,7 +202,7 @@ const ClientReviewManagement: React.FC = () => {
     (document.getElementById("review-modal") as HTMLDialogElement).close();
     setCurrentReview(initialState);
     if (fileInputRef.current) {
-      fileInputRef.current.value = ""; // Reset file input
+      fileInputRef.current.value = "";
     }
   };
 
@@ -217,7 +217,7 @@ const ClientReviewManagement: React.FC = () => {
     setErrors({});
     openModal();
     if (fileInputRef.current) {
-      fileInputRef.current.value = ""; // Reset file input
+      fileInputRef.current.value = "";
     }
   };
 
@@ -267,7 +267,7 @@ const ClientReviewManagement: React.FC = () => {
           className="self-end btn btn-primary mb-4"
           onClick={openAddModal}
         >
-          Add New Review
+          Add Review
         </button>
       </div>
       {loading ? (
@@ -300,14 +300,14 @@ const ClientReviewManagement: React.FC = () => {
                       className="btn btn-outline btn-primary btn-sm"
                       onClick={() => handleEdit(review)}
                     >
-                      <FiEdit2 />
+                      <FiEdit2 className="text-gray-400" />
                     </button>
                     <button
                       className="btn btn-outline btn-secondary btn-sm"
                       onClick={() => confirmDelete(review.id!)}
                       disabled={deleteBtnDisability}
                     >
-                      <RiDeleteBin5Line />
+                      <RiDeleteBin5Line className="text-gray-400" />
                     </button>
                   </td>
                 </tr>
@@ -317,7 +317,7 @@ const ClientReviewManagement: React.FC = () => {
         </div>
       )}
       <dialog id="review-modal" className="modal">
-        <form method="dialog" className="modal-box max-w-xl">
+        <form method="dialog" className="modal-box max-w-xl bg-[#111]">
           <h3 className="font-bold text-lg">
             {currentReview.id ? "Edit Review" : "Add New Review"}
           </h3>

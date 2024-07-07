@@ -1,14 +1,20 @@
 import { initializeApp } from "firebase/app";
 import { getAuth } from "firebase/auth";
 import { getFirestore } from "firebase/firestore";
+const API_KEY = import.meta.env.VITE_API_KEY;
+const AUTH_DOMAIN = import.meta.env.VITE_AUTH_DOMAIN;
+const PROJECT_ID = import.meta.env.VITE_PROJECT_ID;
+const STORAGE_BUCKET = import.meta.env.VITE_STORAGE_BUCKET;
+const MESSAGING_SENDER_ID = import.meta.env.VITE_MESSAGING_SENDER_ID;
+const APP_ID = import.meta.env.VITE_APP_ID;
 
 const firebaseConfig = {
-  apiKey: "AIzaSyCJiDTYT5-swFHPY8CQ07XuN4y2UNV1N_M",
-  authDomain: "animation-studio-95741.firebaseapp.com",
-  projectId: "animation-studio-95741",
-  storageBucket: "animation-studio-95741.appspot.com",
-  messagingSenderId: "936314572544",
-  appId: "1:936314572544:web:2a4b98133d53b1b6416de5",
+  apiKey: API_KEY,
+  authDomain: AUTH_DOMAIN,
+  projectId: PROJECT_ID,
+  storageBucket: STORAGE_BUCKET,
+  messagingSenderId: MESSAGING_SENDER_ID,
+  appId: APP_ID,
 };
 
 const firebaseApp = initializeApp(firebaseConfig);
