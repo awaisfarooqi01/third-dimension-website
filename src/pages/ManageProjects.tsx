@@ -43,21 +43,11 @@ const ProjectManagement: React.FC = () => {
   const [deleteBtnDisability, setDeleteBtnDisability] = useState(false);
 
   useEffect(() => {
-    // const getProjects = async () => {
-    //   const querySnapshot = await firebaseGetCollection("projects");
-    //   const projectsList: Project[] = [];
-    //   querySnapshot.forEach((doc) => {
-    //     projectsList.push(doc.data() as Project);
-    //   });
-    //   projectsList.sort((a, b) => a.order - b.order);
-    //   setLoading(false);
-    //   setProjects(projectsList);
-    // };
     const getAllProjects = async () => {
       const allProjects = await getProjects();
       setLoading(false);
       setProjects(allProjects);
-    }
+    };
     getAllProjects();
   }, []);
 
@@ -295,10 +285,10 @@ const ProjectManagement: React.FC = () => {
       <ToastContainer />
       <div className="flex justify-between items-center">
         <h2 className="text-sm md:text-xl text-nowrap font-normal">
-          Manage Your Projects
+          Manage Projects
         </h2>
         <button className=" btn btn-primary mb-4" onClick={openAddModal}>
-          Add New Project
+          Add Project
         </button>
       </div>
       {loading ? (
@@ -343,13 +333,13 @@ const ProjectManagement: React.FC = () => {
                       className="btn btn-outline btn-primary btn-sm"
                       onClick={() => handleEdit(project)}
                     >
-                      <FiEdit2 />
+                      <FiEdit2 className="text-gray-400" />
                     </button>
                     <button
                       className="btn btn-outline btn-secondary btn-sm"
                       onClick={() => confirmDelete(project.id!)}
                     >
-                      <RiDeleteBin5Line />
+                      <RiDeleteBin5Line className="text-gray-400" />
                     </button>
                   </td>
                 </tr>
@@ -360,7 +350,7 @@ const ProjectManagement: React.FC = () => {
       )}
 
       <dialog id="project-modal" className="modal">
-        <div className="modal-box w-full max-w-lg">
+        <div className="modal-box w-full max-w-lg bg-[#111]">
           <h3 className="font-bold text-lg">
             {currentProject.id === null ? "Add Project" : "Edit Project"}
           </h3>

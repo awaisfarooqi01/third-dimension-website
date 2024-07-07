@@ -86,10 +86,10 @@ const Login: React.FC = () => {
       <div className="grid gap-8">
         <div
           id="back-div"
-          className="bg-gradient-to-r from-blue-500 to-purple-500 rounded-[26px] m-4"
+          className=" border-8 border-red-700 rounded-[26px] m-4"
         >
-          <div className="border-[20px] border-transparent rounded-[20px] dark:bg-gray-900 bg-white shadow-lg xl:p-10 2xl:p-10 lg:p-10 md:p-10 sm:p-2 m-2">
-            <h1 className="pt-8 pb-6 font-bold dark:text-gray-400 text-5xl text-center cursor-default">
+          <div className="border-[20px] border-transparent rounded-[20px] shadow-lg xl:p-10 2xl:p-10 lg:p-10 md:p-10 sm:p-2 m-2">
+            <h1 className="pt-8 pb-6 font-bold text-red-700 text-5xl text-center cursor-default">
               Log in
             </h1>
             <form className="space-y-4" onSubmit={handleSubmit}>
@@ -102,7 +102,7 @@ const Login: React.FC = () => {
                 </label>
                 <input
                   id="email"
-                  className="border p-3 dark:bg-indigo-700 dark:text-gray-300 dark:border-gray-700 shadow-md placeholder:text-base focus:scale-105 ease-in-out duration-300 border-gray-300 rounded-lg w-full"
+                  className="p-3 outline-none bg-gray-800 w-full"
                   placeholder="Email"
                   value={formData.email}
                   onChange={handleInputChange}
@@ -120,7 +120,7 @@ const Login: React.FC = () => {
                 </label>
                 <input
                   id="password"
-                  className="border p-3 shadow-md dark:bg-indigo-700 dark:text-gray-300 dark:border-gray-700 placeholder:text-base focus:scale-105 ease-in-out duration-300 border-gray-300 rounded-lg w-full"
+                  className="bg-gray-800 outline-none p-3 w-full"
                   type="password"
                   placeholder="Password"
                   value={formData.password}
@@ -143,7 +143,7 @@ const Login: React.FC = () => {
       </div>
       <div className={`toast ${toastVisibility}`}>
         <div className="alert alert-error">
-          <span>{toastMessage}</span>
+          <span className="text-gray-50">{toastMessage}</span>
         </div>
       </div>
     </div>

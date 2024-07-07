@@ -1,12 +1,12 @@
-import { FiFacebook, FiTwitter, FiInstagram, FiLinkedin } from "react-icons/fi";
 import { Link } from "react-router-dom";
+import SocialLinks from "./SocialLinks";
 
 const Footer = () => {
   return (
-    <footer className=" text-white py-12">
+    <footer className=" text-white pt-12">
       <div className="container mx-auto grid grid-cols-1 md:grid-cols-3 gap-8">
         <div>
-          <h3 className="text-xl font-bold mb-4">About Us</h3>
+          <h3 className="text-xl font-bold mb-4 text-red-600">About Us</h3>
           <p className="text-gray-400">
             We are an animation studio specializing in 3D hard surface and
             organic modeling, animation for gaming, cartoons, and movies,
@@ -15,7 +15,7 @@ const Footer = () => {
           </p>
         </div>
         <div>
-          <h3 className="text-xl font-bold mb-4">Quick Links</h3>
+          <h3 className="text-xl font-bold mb-4 text-red-600">Quick Links</h3>
           <ul className="space-y-2">
             <li>
               <Link to="/">
@@ -49,26 +49,13 @@ const Footer = () => {
           </ul>
         </div>
         <div>
-          <h3 className="text-xl font-bold mb-4">Contact Us</h3>
+          <h3 className="text-xl font-bold mb-4 text-red-600">Contact Us</h3>
           <p className="text-gray-400">
-            123 Animation St, Creativity City <br />
-            +123 456 7890 <br />
-            info@animationstudio.com
+            1Islamabad, Pakistan <br />
+            +92 317 9735574<br />
+            slefish11@gmail.com
           </p>
-          <div className="flex space-x-4 mt-4">
-            <Link to="#" className="text-2xl text-gray-400 hover:text-white">
-              <FiFacebook />
-            </Link>
-            <Link to="#" className="text-2xl text-gray-400 hover:text-white">
-              <FiTwitter />
-            </Link>
-            <Link to="#" className="text-2xl text-gray-400 hover:text-white">
-              <FiInstagram />
-            </Link>
-            <Link to="#" className="text-2xl text-gray-400 hover:text-white">
-              <FiLinkedin />
-            </Link>
-          </div>
+          <SocialLinks />
         </div>
       </div>
       <div className="border-t border-gray-700 mt-8 pt-8 text-center text-gray-500">

@@ -1,39 +1,27 @@
 import {
-  FiFacebook,
-  FiInstagram,
   FiMail,
   FiMapPin,
   FiPhoneCall,
-  FiTwitter,
 } from "react-icons/fi";
+import SocialLinks from "./SocialLinks";
 
 const Links = () => {
   return (
     <div>
-      <h3 className="text-2xl font-bold mb-4">Get in Touch</h3>
-      <div className="mb-4 flex items-center">
+      <h3 className="text-2xl font-bold mb-4 text-red-600">Get in Touch</h3>
+      <div className="mb-4 flex items-center text-gray-500">
         <FiPhoneCall className="text-2xl mr-4" />
-        <p className="text-xl">+123 456 7890</p>
+        <p className="text-xl">+92 317 9735574</p>
       </div>
-      <div className="mb-4 flex items-center">
+      <div className="mb-4 flex items-center text-gray-500">
         <FiMail className="text-2xl mr-4" />
-        <p className="text-xl">info@animationstudio.com</p>
+        <p className="text-xl">slefish11@gmail.com</p>
       </div>
-      <div className="mb-4 flex items-center">
+      <div className="mb-4 flex items-center text-gray-500">
         <FiMapPin className="text-2xl mr-4" />
-        <p className="text-xl">123 Animation St, Creativity City</p>
+        <p className="text-xl">Islamabad, Pakistan</p>
       </div>
-      <div className="flex space-x-4">
-        <a href="#" className="text-2xl">
-          <FiFacebook />
-        </a>
-        <a href="#" className="text-2xl">
-          <FiTwitter />
-        </a>
-        <a href="#" className="text-2xl">
-          <FiInstagram />
-        </a>
-      </div>
+      <SocialLinks />
     </div>
   );
 };

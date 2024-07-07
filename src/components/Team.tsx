@@ -22,7 +22,7 @@ const Team = () => {
 
   return (
     <section className="py-12" id="team">
-      <h1 className="text-4xl font-bold text-center mb-8">Our Team</h1>
+      <h1 className="text-4xl font-bold text-center mb-8 text-gray-500">Our Team</h1>
       {loading ? (
         <CardsSkeleton />
       ) : (
@@ -32,9 +32,9 @@ const Team = () => {
             .map((member) => (
               <div
                 key={member.id}
-                className="bg-[rgb(18,26,45)] cursor-default shadow-xl rounded-lg overflow-hidden"
+                className="hover:shadow-custom-inset shadow-custom-outset cursor-default rounded-lg overflow-hidden"
               >
-                <div className="relative h-40 w-40 mx-auto rounded-full overflow-hidden">
+                <div className="relative h-40 w-40 mt-2 mx-auto rounded-full overflow-hidden">
                   <img
                     src={member.image}
                     alt={member.name}
@@ -42,19 +42,19 @@ const Team = () => {
                   />
                 </div>
                 <div className="p-6">
-                  <h2 className="text-xl font-bold mb-2">{member.name}</h2>
+                  <h2 className="text-xl font-bold mb-2 text-red-700">{member.name}</h2>
                   <p className="text-sm text-gray-600 mb-4">{member.role}</p>
-                  <p className="text-sm">{member.description}</p>
+                  <p className="text-sm text-gray-500">{member.description}</p>
                 </div>
               </div>
             ))}
           {isHomePage && (
-            <div className="flex justify-center items-center bg-[rgb(18,26,45)] cursor-pointer shadow-xl rounded-lg overflow-hidden p-6">
+            <div className="hover:shadow-custom-inset shadow-custom-outset flex justify-center items-center cursor-pointer rounded-lg overflow-hidden p-6">
               <Link
                 to="/team"
                 className="flex flex-col items-center justify-center"
               >
-                <FaArrowRight className="h-12 w-12 text-primary mb-4" />
+                <FaArrowRight className="h-12 w-12 mb-4 text-red-700" />
                 <span className="text-xl font-bold text-center">
                   View Full Team
                 </span>

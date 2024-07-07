@@ -33,8 +33,8 @@ const TeamManagement: React.FC = () => {
   };
   const [teamMembers, setTeamMembers] = useState<TeamMember[]>([]);
   const [loading, setLoading] = useState(true);
-  const [isDialogOpen, setIsDialogOpen] = useState(false); // State for dialog
-  const [memberToDelete, setMemberToDelete] = useState<string | null>(null); // State to hold member ID for deletion
+  const [isDialogOpen, setIsDialogOpen] = useState(false);
+  const [memberToDelete, setMemberToDelete] = useState<string | null>(null);
   const [deleteBtnDisability, setDeleteBtnDisability] = useState(false);
 
   useEffect(() => {
@@ -265,13 +265,13 @@ const TeamManagement: React.FC = () => {
       <ToastContainer />
       <div className="flex justify-between items-center">
         <h2 className=" text-sm md:text-xl text-nowrap font-normal">
-          Manage Your Team Members
+          Manage Team Members
         </h2>
         <button
           className="self-end btn btn-primary mb-4"
           onClick={openAddModal}
         >
-          Add New Member
+          Add Member
         </button>
       </div>
       {loading ? (
@@ -306,13 +306,13 @@ const TeamManagement: React.FC = () => {
                       className="btn btn-outline btn-primary btn-sm"
                       onClick={() => handleEdit(member)}
                     >
-                      <FiEdit2 />
+                      <FiEdit2 className="text-gray-400" />
                     </button>
                     <button
                       className="btn btn-outline btn-secondary btn-sm"
                       onClick={() => confirmDelete(member.id!)}
                     >
-                      <RiDeleteBin5Line />
+                      <RiDeleteBin5Line className="text-gray-400" />
                     </button>
                   </td>
                 </tr>
@@ -323,7 +323,7 @@ const TeamManagement: React.FC = () => {
       )}
 
       <dialog id="member-modal" className="modal">
-        <div className="modal-box w-full max-w-lg">
+        <div className="modal-box w-full max-w-lg bg-[#111]">
           <h3 className="font-bold text-lg">
             {currentMember.id === null ? "Add Member" : "Edit Member"}
           </h3>

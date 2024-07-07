@@ -22,7 +22,7 @@ const Portfolio = () => {
 
   return (
     <section className="mb-16" id="portfolio">
-      <h2 className="text-4xl font-bold text-center mb-8">Our Projects</h2>
+      <h2 className="text-4xl font-bold text-center mb-8 text-gray-500">Our Projects</h2>
       {loading ? (
         <CardsSkeleton />
       ) : (
@@ -32,7 +32,7 @@ const Portfolio = () => {
             .map((project, index) => (
               <div
                 key={index}
-                className="bg-[rgb(18,26,45)] flex flex-col gap-4 justify-between shadow-lg cursor-pointer rounded-lg overflow-hidden hover:shadow-2xl"
+                className=" shadow-custom-inset hover:shadow-custom-outset border-[1px] border-red-950 flex flex-col gap-4 justify-between cursor-default rounded-lg overflow-hidden"
               >
                 <div className=" flex justify-center items-center h-60">
                   <img
@@ -42,9 +42,9 @@ const Portfolio = () => {
                   />
                 </div>
                 <div className="p-6">
-                  <h3 className="text-xl font-bold mb-4">{project.name}</h3>
+                  <h3 className="text-xl font-bold mb-4 text-gray-500">{project.name}</h3>
                   <Link to={`/projects/${project.id}`}>
-                    <button className="btn btn-secondary w-full">
+                    <button className="btn btn-secondary w-full bg-red-800 text-gray-300 border-none">
                       View Full Project
                     </button>
                   </Link>
@@ -52,12 +52,12 @@ const Portfolio = () => {
               </div>
             ))}
           {isHomePage && (
-            <div className="flex justify-center bg-[rgb(18,26,45)] shadow-lg cursor-pointer rounded-lg overflow-hidden hover:shadow-2xl">
+            <div className=" shadow-custom-inset hover:shadow-custom-outset border-[1px] border-red-950 flex justify-center cursor-pointer rounded-lg overflow-hidden">
               <Link
-                to="/portfolio"
+                to="/projects"
                 className="flex flex-col items-center justify-center cursor-pointer rounded-lg overflow-hidden p-6"
               >
-                <FaArrowRight className="h-12 w-12 text-primary mb-4" />
+                <FaArrowRight className="h-12 w-12 mb-4 text-red-700" />
                 <span className="text-xl font-bold text-center">
                   View All Projects
                 </span>

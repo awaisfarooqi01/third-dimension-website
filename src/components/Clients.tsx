@@ -33,11 +33,12 @@ export default function Clients() {
 
   return (
     <section className="container mx-auto" id="clients">
-      <h1 className="text-4xl font-bold text-center mb-8">Our Clients</h1>
+      <h1 className="text-4xl font-bold text-center mb-8 text-gray-500">Our Clients</h1>
       {loading ? (
         <CardsSkeleton />
       ) : (
-        <div className="carousel w-full flex flex-col">
+        <div className="mt-8">
+          <div className="carousel w-full flex flex-col">
           {clientReviews.map((review, index) => (
             <div
               key={index}
@@ -45,7 +46,7 @@ export default function Clients() {
                 index === activeIndex ? "block" : "hidden"
               }`}
             >
-              <div className="flex flex-col items-center justify-center h-full lg:w-3/4 bg-[rgb(18,26,45)] py-8 px-16 md:px-8 rounded-lg shadow-xl">
+              <div className="border-[2px] border-red-700 flex flex-col items-center justify-center h-full lg:w-3/4 py-8 px-16 md:px-8 rounded-lg">
                 <div className="relative h-24 w-24 mb-4 rounded-full overflow-hidden">
                   <img
                     src={review.image}
@@ -56,7 +57,7 @@ export default function Clients() {
                 <div className="mb-2">
                   <Star point={review.points} />
                 </div>
-                <p className="text-lg font-semibold text-white text-center">
+                <p className="text-lg font-semibold text-center text-red-600">
                   {review.description}
                 </p>
                 <p className="text-gray-400 mt-4 text-center">
@@ -64,10 +65,10 @@ export default function Clients() {
                 </p>
               </div>
               <div className="absolute flex justify-between transform -translate-y-1/2 left-5 right-5 top-1/2">
-                <button onClick={handlePrev} className="btn btn-circle">
+                <button onClick={handlePrev} className="btn btn-circle text-red-600">
                   ❮
                 </button>
-                <button onClick={handleNext} className="btn btn-circle">
+                <button onClick={handleNext} className="btn btn-circle text-red-500">
                   ❯
                 </button>
               </div>
@@ -78,6 +79,7 @@ export default function Clients() {
               View All Reviews
             </Link>
           </div>
+        </div>
         </div>
       )}
     </section>
