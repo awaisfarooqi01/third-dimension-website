@@ -34,6 +34,18 @@ const ProjectDetails = () => {
     return <NotFoundPage />;
   }
 
+  const extractYouTubeId = (url: string) => {
+    const shortMatch = url.match(/\/shorts\/([a-zA-Z0-9_-]+)/);
+    const videoMatch = url.match(/v=([a-zA-Z0-9_-]+)/);
+    if (shortMatch) {
+      return shortMatch[1];
+    } else if (videoMatch) {
+      return videoMatch[1];
+    } else {
+      return "";
+    }
+  };
+
   return (
     <div className=" w-full h-full">
       {project ? (
@@ -69,9 +81,7 @@ const ProjectDetails = () => {
             <div className=" w-full flex flex-col items-center gap-6 md:w-3/5">
               <div className=" w-full h-[24rem]">
                 <iframe
-                  src={`https://www.youtube.com/embed/${
-                    project.youtubeLink.split("v=")[1]
-                  }`}
+                  src={`https://www.youtube.com/embed/${extractYouTubeId(project.youtubeLink)}`}
                   title={project.name}
                   allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
                   allowFullScreen
