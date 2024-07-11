@@ -3,6 +3,7 @@ import { useParams } from "react-router-dom";
 import { Project } from "../types/projectTypes";
 import { firebaseGetDoc } from "../firebaseServices/firebaseGetDoc";
 import NotFoundPage from "./NotFoundPage";
+import { isVideo } from "../utils/isVideo";
 
 const ProjectDetails = () => {
   const { projectId } = useParams<{ projectId: string }>();
@@ -47,39 +48,51 @@ const ProjectDetails = () => {
   };
 
   return (
-    <div className=" w-full h-full">
+    <div className="w-full h-full">
       {project ? (
         <div className="w-full h-full flex flex-col justify-center md:flex-row gap-8">
           <div
-            className={` border-[1px] border-gray-700 rounded-xl h-fit w-full flex flex-col items-center ${
+            className={`border-[1px] border-gray-700 rounded-xl h-fit w-full flex flex-col items-center ${
               project.youtubeLink ? "md:w-2/5" : "md:w-8/12 lg:w-1/2"
-            } `}
+            }`}
           >
-            <div className=" flex justify-center border-b-[1px] border-gray-700 w-full p-4 font-medium text-xl text-nowrap">
+            <div className="flex justify-center border-b-[1px] border-gray-700 w-full p-4 font-medium text-xl text-nowrap">
               {project.name}
             </div>
             <div className="border-b-[1px] border-gray-700 w-full max-h-80">
-              <img
-                src={project.media}
-                alt="project image"
-                className="max-h-80 object-cover w-full"
-              />
+              {isVideo(project.media) ? (
+                <video
+                  src={project.media}
+                  controls
+                  disablePictureInPicture
+                  controlsList="nodownload"
+                  autoPlay
+                  loop
+                  className="max-h-80 object-cover w-auto m-auto"
+                />
+              ) : (
+                <img
+                  src={project.media}
+                  alt="project media"
+                  className="max-h-80 object-cover w-full"
+                />
+              )}
             </div>
             <div className="border-b-[1px] border-gray-700 p-4 w-full text-nowrap">
               Completed in {project.duration}
             </div>
             <div className="border-b-[1px] border-gray-700 p-4 w-full h-auto flex flex-col gap-4">
-              <div className=" text-lg font-medium">Technology Used</div>
+              <div className="text-lg font-medium">Technology Used</div>
               <div>{project.technologyUsed}</div>
             </div>
-            <div className=" w-full h-auto flex flex-col p-4 gap-4">
-              <div className=" text-lg font-medium">About Project</div>
+            <div className="w-full h-auto flex flex-col p-4 gap-4">
+              <div className="text-lg font-medium">About Project</div>
               <div>{project.description}</div>
             </div>
           </div>
           {project.youtubeLink && (
-            <div className=" w-full flex flex-col items-center gap-6 md:w-3/5">
-              <div className=" w-full h-[24rem]">
+            <div className="w-full flex flex-col items-center gap-6 md:w-3/5">
+              <div className="w-full h-[24rem]">
                 <iframe
                   src={`https://www.youtube.com/embed/${extractYouTubeId(project.youtubeLink)}`}
                   title={project.name}

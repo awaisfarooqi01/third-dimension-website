@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { getProjects } from "../services/getProjects";
 import { Project } from "../types/projectTypes";
 import CardsSkeleton from "./CardsSkeleton";
+import { isVideo } from "../utils/isVideo";
 
 const Portfolio = () => {
   const location = useLocation();
@@ -22,7 +23,9 @@ const Portfolio = () => {
 
   return (
     <section className="mb-16" id="portfolio">
-      <h2 className="text-4xl font-bold text-center mb-8 text-gray-500">Our Projects</h2>
+      <h2 className="text-4xl font-bold text-center mb-8 text-gray-500">
+        Our Projects
+      </h2>
       {loading ? (
         <CardsSkeleton />
       ) : (
@@ -34,15 +37,29 @@ const Portfolio = () => {
                 key={index}
                 className=" shadow-custom-inset hover:shadow-custom-outset border-[1px] border-red-950 flex flex-col gap-4 justify-between cursor-default rounded-lg overflow-hidden"
               >
-                <div className=" flex justify-center items-center h-60">
-                  <img
-                    src={project.media}
-                    alt={project.name}
-                    className="object-cover w-full h-full"
-                  />
+                <div className=" flex justify-center w-full items-center max-h-60">
+                  {isVideo(project.media) ? (
+                    <video
+                      src={project.media}
+                      muted
+                      disablePictureInPicture
+                      controlsList="nodownload"
+                      autoPlay
+                      loop
+                      className="max-h-60 object-cover w-full m-auto"
+                    />
+                  ) : (
+                    <img
+                      src={project.media}
+                      alt="project media"
+                      className="max-h-60 object-cover w-full"
+                    />
+                  )}
                 </div>
                 <div className="p-6">
-                  <h3 className="text-xl font-bold mb-4 text-gray-500">{project.name}</h3>
+                  <h3 className="text-xl font-bold mb-4 text-gray-500">
+                    {project.name}
+                  </h3>
                   <Link to={`/projects/${project.id}`}>
                     <button className="btn btn-secondary w-full bg-red-800 text-gray-300 border-none">
                       View Full Project

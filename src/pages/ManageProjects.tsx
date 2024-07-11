@@ -13,6 +13,7 @@ import { firebaseUploadImage } from "../firebaseServices/firebaseUploadImage";
 import { firebasedelImage } from "../firebaseServices/firebaseDelImage";
 import { Project } from "../types/projectTypes";
 import { getProjects } from "../services/getProjects";
+import { isVideo } from "../utils/isVideo";
 
 interface Errors {
   name?: string;
@@ -314,11 +315,23 @@ const ProjectManagement: React.FC = () => {
                   <td className="min-w-16">{project.order}</td>
                   <td>
                     <div className="mask w-16 h-16 flex items-center justify-center">
-                      <img
-                        className=" object-cover"
-                        src={project.media}
-                        alt={project.name}
-                      />
+                      {isVideo(project.media) ? (
+                        <video
+                          src={project.media}
+                          muted
+                          disablePictureInPicture
+                          controlsList="nodownload"
+                          autoPlay
+                          loop
+                          className="max-h-16 object-cover w-full m-auto"
+                        />
+                      ) : (
+                        <img
+                          src={project.media}
+                          alt="project media"
+                          className="max-h-16 object-cover w-full"
+                        />
+                      )}
                     </div>
                   </td>
                   <td className="min-w-32">{project.name}</td>
@@ -361,7 +374,7 @@ const ProjectManagement: React.FC = () => {
                 type="file"
                 className="file-input file-input-bordered w-full"
                 onChange={handleMediaChange}
-                accept="image/*"
+                accept="image/*, video/*"
                 ref={fileInputRef}
               />
               {errors.media && (
