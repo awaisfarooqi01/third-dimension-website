@@ -79,30 +79,30 @@ const Login: React.FC = () => {
   };
 
   return (
-    <div className="h-full min-h-screen w-screen flex flex-col justify-center items-center bg-transparent">
+    <div className="h-full min-h-screen w-screen flex flex-col justify-center items-center ">
       <Link to="/" className="self-end mr-8">
-        <button className="btn btn-primary">Back to Home</button>
+        <button className="btn btn-neutral rounded-md bg-teal-500 hover:bg-teal-600 text-gray-950">Home</button>
       </Link>
       <div className="grid gap-8">
         <div
           id="back-div"
-          className=" border-8 border-red-700 rounded-[26px] m-4"
+          className="border-8 border-transparent rounded-[26px] m-4 shadow-lg"
         >
-          <div className="border-[20px] border-transparent rounded-[20px] shadow-lg xl:p-10 2xl:p-10 lg:p-10 md:p-10 sm:p-2 m-2">
-            <h1 className="pt-8 pb-6 font-bold text-red-700 text-5xl text-center cursor-default">
+          <div className="border-[20px] border-transparent rounded-[20px] shadow-lg xl:p-10 2xl:p-10 lg:p-10 md:p-10 sm:p-2 m-2 card-ui">
+            <h1 className="pt-8 pb-6 font-bold text-white text-5xl text-center">
               Log in
             </h1>
-            <form className="space-y-4" onSubmit={handleSubmit}>
+            <form className="space-y-6" onSubmit={handleSubmit}>
               <div>
                 <label
                   htmlFor="email"
-                  className="mb-2 dark:text-gray-400 text-lg"
+                  className="mb-2 text-lg text-gray-400"
                 >
                   Email
                 </label>
                 <input
                   id="email"
-                  className="p-3 outline-none bg-gray-800 w-full"
+                  className="p-4 outline-none bg-gray-900 text-white w-full rounded-lg shadow-sm"
                   placeholder="Email"
                   value={formData.email}
                   onChange={handleInputChange}
@@ -114,13 +114,13 @@ const Login: React.FC = () => {
               <div>
                 <label
                   htmlFor="password"
-                  className="mb-2 dark:text-gray-400 text-lg"
+                  className="mb-2 text-lg text-gray-400"
                 >
                   Password
                 </label>
                 <input
                   id="password"
-                  className="bg-gray-800 outline-none p-3 w-full"
+                  className="bg-gray-900 outline-none p-4 w-full rounded-lg shadow-sm text-white"
                   type="password"
                   placeholder="Password"
                   value={formData.password}
@@ -132,7 +132,7 @@ const Login: React.FC = () => {
               </div>
               <button
                 disabled={submitBtnDisability}
-                className="btn btn-primary w-full"
+                className="btn btn-primary w-full rounded-lg shadow-md text-gray-950 bg-teal-500 hover:bg-teal-600 transition duration-300"
                 type="submit"
               >
                 {submitBtnDisability ? "Logging in..." : "Log In"}
@@ -142,7 +142,7 @@ const Login: React.FC = () => {
         </div>
       </div>
       <div className={`toast ${toastVisibility}`}>
-        <div className="alert alert-error">
+        <div className="alert alert-error rounded-lg">
           <span className="text-gray-50">{toastMessage}</span>
         </div>
       </div>

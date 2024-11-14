@@ -1,6 +1,7 @@
 import React, { useState, ChangeEvent, FormEvent } from "react";
 import emailjs from "@emailjs/browser";
 import { ToastContainer, toast } from "react-toastify";
+
 const SERVICE_ID = import.meta.env.VITE_EMAILJS_SERVICE_ID;
 const TEMPLATE_ID = import.meta.env.VITE_EMAILJS_TEMPLATE_ID;
 const PUBLIC_KEY = import.meta.env.VITE_EMAILJS_PUBLIC_KEY;
@@ -32,9 +33,7 @@ const ContactForm: React.FC = () => {
 
   const [submitBtnDisability, setSubmitBtnDisability] = useState(false);
 
-  const handleChange = (
-    e: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
-  ) => {
+  const handleChange = (e: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
     const { name, value } = e.target;
     setFormData((prevData) => ({
       ...prevData,
@@ -79,12 +78,7 @@ const ContactForm: React.FC = () => {
 
     if (validateForm()) {
       emailjs
-        .send(
-          SERVICE_ID,
-          TEMPLATE_ID,
-          formData as unknown as Record<string, unknown>,
-          PUBLIC_KEY
-        )
+        .send(SERVICE_ID, TEMPLATE_ID, formData as unknown as Record<string, unknown>, PUBLIC_KEY)
         .then((response) => {
           console.log("SUCCESS!", response.status, response.text);
           setFormData({
@@ -106,12 +100,11 @@ const ContactForm: React.FC = () => {
   };
 
   return (
-    <span className="bg-[#290606] rounded-lg p-6">
-      <ToastContainer />
-      <h3 className="text-2xl font-bold mb-4 text-gray-400">Drop a Line</h3>
+    <div className="p-6">
+      <ToastContainer theme="dark" />
       <form onSubmit={handleSubmit}>
-        <div className="mb-4">
-          <label htmlFor="name" className="block text-xl mb-2 text-gray-400">
+        <div className="mb-6">
+          <label htmlFor="name" className="block text-xl text-gray-300 mb-2">
             Name
           </label>
           <input
@@ -120,12 +113,12 @@ const ContactForm: React.FC = () => {
             name="name"
             value={formData.name}
             onChange={handleChange}
-            className="w-full bg-slate-800 rounded-lg p-2 outline-none"
+            className="w-full bg-slate-900 rounded-lg p-3 text-gray-300 focus:outline-none"
           />
           {errors.name && <p className="text-red-500 mt-2">{errors.name}</p>}
         </div>
-        <div className="mb-4">
-          <label htmlFor="email" className="block text-xl mb-2 text-gray-400">
+        <div className="mb-6">
+          <label htmlFor="email" className="block text-xl text-gray-300 mb-2">
             Email
           </label>
           <input
@@ -134,12 +127,12 @@ const ContactForm: React.FC = () => {
             name="email"
             value={formData.email}
             onChange={handleChange}
-            className="w-full bg-slate-800 rounded-lg p-2 outline-none"
+            className="w-full bg-slate-900 rounded-lg p-3 text-gray-300 focus:outline-none"
           />
           {errors.email && <p className="text-red-500 mt-2">{errors.email}</p>}
         </div>
-        <div className="mb-4">
-          <label htmlFor="message" className="block text-xl mb-2 text-gray-400">
+        <div className="mb-6">
+          <label htmlFor="message" className="block text-xl text-gray-300 mb-2">
             Message
           </label>
           <textarea
@@ -147,22 +140,20 @@ const ContactForm: React.FC = () => {
             name="message"
             value={formData.message}
             onChange={handleChange}
-            className="w-full bg-slate-800 rounded-lg p-2 outline-none"
-            rows={3}
+            className="w-full bg-slate-900 rounded-lg p-3 text-gray-300 focus:outline-none"
+            rows={4}
           ></textarea>
-          {errors.message && (
-            <p className="text-red-500 mt-2">{errors.message}</p>
-          )}
+          {errors.message && <p className="text-red-500 mt-2">{errors.message}</p>}
         </div>
         <button
           type="submit"
           disabled={submitBtnDisability}
-          className="w-full btn btn-primary"
+          className="w-full bg-gray-800 text-white py-3 rounded-lg hover:bg-gray-700 transition"
         >
-          {submitBtnDisability ? "Sending..." : "Send"}
+          {submitBtnDisability ? "Sending..." : "Send Message"}
         </button>
       </form>
-    </span>
+    </div>
   );
 };
 

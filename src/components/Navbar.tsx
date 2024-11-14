@@ -110,9 +110,9 @@ const CombinedNavbar = () => {
                     to={href}
                     className={`${
                       location.pathname === `/${href}`
-                        ? "bg-red-600 font-semibold text-black"
-                        : " font-medium text-red-600"
-                    }`}
+                        ? "bg-teal-500 text-black rounded-lg shadow-lg"
+                        : "text-teal-500 hover:bg-teal-100 hover:rounded-lg transition duration-300"
+                    } font-medium py-2 px-4`}
                   >
                     {label}
                   </Link>
@@ -123,22 +123,22 @@ const CombinedNavbar = () => {
         </div>
         <Link
           to="/"
-          className=" normal-case text-xl flex items-center justify-center"
+          className="normal-case text-xl flex items-center justify-center"
         >
           <img src={logo} alt="logo" className="object-cover w-52 h-auto" />
         </Link>
       </div>
       <div className="navbar-center hidden lg:flex">
-        <ul className="flex gap-1 menu menu-horizontal px-1">
+        <ul className="flex gap-4 menu menu-horizontal px-1">
           {links.map(({ href, label }) => (
             <li key={href}>
               <Link
                 to={href}
                 className={`${
                   location.pathname === `/${href}`
-                    ? "bg-red-600 font-semibold text-black"
-                    : " font-medium text-red-600"
-                }`}
+                    ? "bg-teal-500 text-black rounded-lg shadow-lg"
+                    : "text-teal-500 hover:bg-teal-100 hover:rounded-lg transition duration-300"
+                } font-medium py-2 px-4`}
               >
                 {label}
               </Link>

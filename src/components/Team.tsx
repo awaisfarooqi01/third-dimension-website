@@ -21,48 +21,56 @@ const Team = () => {
   }, []);
 
   return (
-    <section className="py-12" id="team">
-      <h1 className="text-4xl font-bold text-center mb-8 text-gray-500">Our Team</h1>
-      {loading ? (
-        <CardsSkeleton />
-      ) : (
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {teamMembers
-            .slice(0, isHomePage ? 4 : teamMembers.length)
-            .map((member) => (
-              <div
-                key={member.id}
-                className="hover:shadow-custom-inset shadow-custom-outset cursor-default rounded-lg overflow-hidden"
-              >
-                <div className="relative h-40 w-40 mt-2 mx-auto rounded-full overflow-hidden">
-                  <img
-                    src={member.image}
-                    alt={member.name}
-                    className="rounded-full object-cover"
-                  />
+    <section className="py-16 text-white" id="team">
+      <div className="max-w-6xl mx-auto px-4">
+        <h1 className="text-4xl font-extrabold text-center mb-8 text-gray-100">
+          Meet Our Team
+        </h1>
+
+        {loading ? (
+          <CardsSkeleton />
+        ) : (
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-12">
+            {teamMembers
+              .slice(0, isHomePage ? 4 : teamMembers.length)
+              .map((member) => (
+                <div
+                  key={member.id}
+                  className="transform hover:scale-105 transition-all duration-300 ease-in-out rounded-lg shadow-xl overflow-hidden card-ui"
+                >
+                  <div className="relative h-40 w-40 mt-4 mx-auto rounded-full overflow-hidden border-4 border-gray-900 shadow-md">
+                    <img
+                      src={member.image}
+                      alt={member.name}
+                      className="rounded-full object-cover w-full h-full"
+                    />
+                  </div>
+                  <div className=" bg-transparent p-6 rounded-b-lg shadow-md">
+                    <h2 className="text-xl font-semibold text-gray-200 mb-2">
+                      {member.name}
+                    </h2>
+                    <p className="text-sm text-gray-400 mb-4">{member.role}</p>
+                    <p className="text-sm text-gray-300">{member.description}</p>
+                  </div>
                 </div>
-                <div className="p-6">
-                  <h2 className="text-xl font-bold mb-2 text-red-700">{member.name}</h2>
-                  <p className="text-sm text-gray-600 mb-4">{member.role}</p>
-                  <p className="text-sm text-gray-500">{member.description}</p>
-                </div>
+              ))}
+
+            {isHomePage && (
+              <div className="flex justify-center items-center cursor-pointer transition duration-300 ease-in-out card-ui">
+                <Link
+                  to="/team"
+                  className="flex flex-col items-center justify-center text-center"
+                >
+                  <FaArrowRight className="h-12 w-12 mb-4 text-teal-500" />
+                  <span className="text-xl font-semibold text-gray-200">
+                    View more
+                  </span>
+                </Link>
               </div>
-            ))}
-          {isHomePage && (
-            <div className="hover:shadow-custom-inset shadow-custom-outset flex justify-center items-center cursor-pointer rounded-lg overflow-hidden p-6">
-              <Link
-                to="/team"
-                className="flex flex-col items-center justify-center"
-              >
-                <FaArrowRight className="h-12 w-12 mb-4 text-red-700" />
-                <span className="text-xl font-bold text-center">
-                  View Full Team
-                </span>
-              </Link>
-            </div>
-          )}
-        </div>
-      )}
+            )}
+          </div>
+        )}
+      </div>
     </section>
   );
 };

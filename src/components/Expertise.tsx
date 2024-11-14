@@ -3,9 +3,10 @@ import { Expertise } from "../types/expertiseTypes";
 import { fetchExpertiseData } from "../data/ExpertiesData";
 import CardsSkeleton from "./CardsSkeleton";
 
-const Expertises = () => {
+const Expertises: React.FC = () => {
   const [expertiseData, setExpertiseData] = useState<Expertise[]>([]);
-  const [loading, setLoading] = useState(true);
+  const [loading, setLoading] = useState<boolean>(true);
+  const [imageLoading, setImageLoading] = useState<Record<number, boolean>>({});
 
   useEffect(() => {
     const fetchData = async () => {
@@ -17,29 +18,50 @@ const Expertises = () => {
     fetchData();
   }, []);
 
+  const handleImageLoad = (id: number) => {
+    setImageLoading((prev) => ({ ...prev, [id]: false }));
+  };
+
   return (
-    <section className="mb-16">
-      <h2 className="text-4xl font-bold text-center mb-8 text-gray-500">
+    <section className="mb-16 text-white py-12 px-4 md:px-8">
+      <h2 className="text-4xl font-extrabold text-center mb-12 text-gray-200 animate-fadeIn">
         Our Expertise
       </h2>
       {loading ? (
         <CardsSkeleton />
       ) : (
-        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-8">
+        <div className="flex flex-wrap justify-center gap-10">
           {expertiseData.map((item) => (
             <div
               key={item.id}
-              className=" shadow-custom-inset hover:shadow-custom-outset border-[1px] border-red-950 flex flex-col gap-3 rounded-lg text-center cursor-default"
+              className="relative flex flex-col items-center justify-between w-full sm:w-80 md:w-96 lg:w-1/3 xl:w-1/4 p-6 overflow-hidden hover:scale-105 transition-transform duration-500 ease-in-out card-ui"
             >
-              <div className="flex justify-center items-center h-60">
+              {/* Image */}
+              <div className="relative w-full h-48 bg-gray-700 rounded-lg overflow-hidden mb-6">
+                {imageLoading[item.id] !== false && (
+                  <div className="absolute inset-0 bg-gray-600 animate-pulse"></div>
+                )}
                 <img
                   src={item.image}
                   alt={item.title}
-                  className="w-full rounded-t-lg object-cover h-full"
+                  className="absolute inset-0 w-full h-full object-cover opacity-90 group-hover:opacity-100 transition-opacity duration-300"
+                  onLoad={() => handleImageLoad(item.id)}
+                  onError={() =>
+                    setImageLoading((prev) => ({ ...prev, [item.id]: true }))
+                  }
+                  style={
+                    imageLoading[item.id] === false ? {} : { display: "none" }
+                  }
                 />
               </div>
-              <h3 className="text-2xl font-bold text-red-600">{item.title}</h3>
-              <p className=" px-4 pb-4 text-gray-500">{item.description}</p>
+
+              {/* Content */}
+              <div className="text-center space-y-4">
+                <h3 className="text-3xl font-semibold text-blue-400 hover:text-white transition-colors duration-300">
+                  {item.title}
+                </h3>
+                <p className="text-lg text-gray-300">{item.description}</p>
+              </div>
             </div>
           ))}
         </div>

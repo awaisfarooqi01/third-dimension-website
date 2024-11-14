@@ -27,9 +27,9 @@ const AllReviews = () => {
           {clientReviews.map((review) => (
             <div
               key={review.id}
-              className={`flex w-full justify-center items-center`}
+              className={`flex w-full justify-center items-center card-ui`}
             >
-              <div className="flex flex-col items-center justify-center h-full bg-[rgb(18,26,45)] py-8 px-16 md:px-8 rounded-lg shadow-xl">
+              <div className="flex flex-col items-center justify-center h-full py-8 px-16 md:px-8">
                 <div className="relative h-24 w-24 mb-4 rounded-full overflow-hidden">
                   <img
                     src={review.image}

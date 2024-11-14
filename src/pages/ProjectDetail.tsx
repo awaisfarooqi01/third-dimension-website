@@ -48,18 +48,15 @@ const ProjectDetails = () => {
   };
 
   return (
-    <div className="w-full h-full">
+    <div className="w-full h-full py-12 px-6">
       {project ? (
-        <div className="w-full h-full flex flex-col justify-center md:flex-row gap-8">
-          <div
-            className={`border-[1px] border-gray-700 rounded-xl h-fit w-full flex flex-col items-center ${
-              project.youtubeLink ? "md:w-2/5" : "md:w-8/12 lg:w-1/2"
-            }`}
-          >
-            <div className="flex justify-center border-b-[1px] border-gray-700 w-full p-4 font-medium text-xl text-nowrap">
-              {project.name}
-            </div>
-            <div className="border-b-[1px] border-gray-700 w-full max-h-80">
+        <div className="max-w-6xl mx-auto flex flex-col md:flex-row gap-8">
+          {/* Left Section: Project Details */}
+          <div className="flex flex-col gap-6 md:w-2/3 lg:w-2/5">
+            <div className="text-3xl font-extrabold text-white mb-4">{project.name}</div>
+
+            {/* Project Media (either image or video) */}
+            <div className="w-full bg-gray-800 rounded-lg overflow-hidden shadow-lg">
               {isVideo(project.media) ? (
                 <video
                   src={project.media}
@@ -68,41 +65,50 @@ const ProjectDetails = () => {
                   controlsList="nodownload"
                   autoPlay
                   loop
-                  className="max-h-80 object-cover w-auto m-auto"
+                  className="w-full h-[400px] object-cover"
                 />
               ) : (
                 <img
                   src={project.media}
                   alt="project media"
-                  className="max-h-80 object-cover w-full"
+                  className="w-full h-[400px] object-cover"
                 />
               )}
             </div>
-            <div className="border-b-[1px] border-gray-700 p-4 w-full text-nowrap">
-              Completed in {project.duration}
-            </div>
-            <div className="border-b-[1px] border-gray-700 p-4 w-full h-auto flex flex-col gap-4">
-              <div className="text-lg font-medium">Technology Used</div>
-              <div>{project.technologyUsed}</div>
-            </div>
-            <div className="w-full h-auto flex flex-col p-4 gap-4">
-              <div className="text-lg font-medium">About Project</div>
-              <div>{project.description}</div>
+
+            {/* Project Information */}
+            <div className="text-white text-lg mt-6">
+              <div className="mb-4">
+                <strong>Completed in: </strong>
+                {project.duration}
+              </div>
+
+              <div className="mb-4">
+                <strong>Technology Used: </strong>
+                <div className="text-gray-400">{project.technologyUsed}</div>
+              </div>
+
+              <div>
+                <strong>About Project:</strong>
+                <p className="text-gray-400 mt-2">{project.description}</p>
+              </div>
             </div>
           </div>
-          {project.youtubeLink && (
-            <div className="w-full flex flex-col items-center gap-6 md:w-3/5">
-              <div className="w-full h-[24rem]">
+
+          {/* Right Section: YouTube Embed (if available) */}
+          {project.youtubeLink ? (
+            <div className="w-full md:w-3/5 lg:w-3/5 mt-8 md:mt-0">
+              <div className="relative w-full" style={{ paddingBottom: '56.25%' }}>
                 <iframe
                   src={`https://www.youtube.com/embed/${extractYouTubeId(project.youtubeLink)}`}
                   title={project.name}
                   allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
                   allowFullScreen
-                  className="w-full h-full rounded-xl"
+                  className="absolute inset-0 w-full h-full rounded-lg"
                 ></iframe>
               </div>
             </div>
-          )}
+          ) : null} {/* Don't show YouTube section if no link is provided */}
         </div>
       ) : (
         <div className="w-full h-full flex items-center justify-center">

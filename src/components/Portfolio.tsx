@@ -22,60 +22,62 @@ const Portfolio = () => {
   }, []);
 
   return (
-    <section className="mb-16" id="portfolio">
-      <h2 className="text-4xl font-bold text-center mb-8 text-gray-500">
+    <section className="mb-16 py-12 px-4 md:px-8 ">
+      <h2 className="text-4xl font-extrabold text-center mb-12 text-gray-200 animate-fadeIn">
         Our Projects
       </h2>
+
       {loading ? (
         <CardsSkeleton />
       ) : (
-        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-8">
-          {projects
-            .slice(0, isHomePage ? 3 : projects.length)
-            .map((project, index) => (
-              <div
-                key={index}
-                className=" shadow-custom-inset hover:shadow-custom-outset border-[1px] border-red-950 flex flex-col gap-4 justify-between cursor-default rounded-lg overflow-hidden"
-              >
-                <div className=" flex justify-center w-full items-center max-h-60">
-                  {isVideo(project.media) ? (
-                    <video
-                      src={project.media}
-                      muted
-                      disablePictureInPicture
-                      controlsList="nodownload"
-                      autoPlay
-                      loop
-                      className="max-h-60 object-cover w-full m-auto"
-                    />
-                  ) : (
-                    <img
-                      src={project.media}
-                      alt="project media"
-                      className="max-h-60 object-cover w-full"
-                    />
-                  )}
-                </div>
-                <div className="p-6">
-                  <h3 className="text-xl font-bold mb-4 text-gray-500">
-                    {project.name}
-                  </h3>
-                  <Link to={`/projects/${project.id}`}>
-                    <button className="btn btn-secondary w-full bg-red-800 text-gray-300 border-none">
-                      View Full Project
-                    </button>
-                  </Link>
-                </div>
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+          {projects.slice(0, isHomePage ? 3 : projects.length).map((project, index) => (
+            <div
+              key={index}
+              className={`relative overflow-hidden card-ui transition-all duration-300 transform hover:scale-105 hover:shadow-2xl ${
+                index === 0 ? "col-span-1 lg:col-span-2" : "col-span-1"
+              }`}
+            >
+              <div className="relative w-full h-60">
+                {isVideo(project.media) ? (
+                  <video
+                    src={project.media}
+                    muted
+                    disablePictureInPicture
+                    controlsList="nodownload"
+                    autoPlay
+                    loop
+                    className="object-cover w-full h-full"
+                  />
+                ) : (
+                  <img
+                    src={project.media}
+                    alt="project media"
+                    className="object-cover w-full h-full"
+                  />
+                )}
               </div>
-            ))}
+              <div className="absolute inset-0 bg-gradient-to-t from-black opacity-50"></div>
+              <div className="relative p-6 z-10 text-white">
+                <h3 className="text-2xl font-semibold mb-4">{project.name}</h3>
+                <Link to={`/projects/${project.id}`}>
+                  <button className="btn btn-secondary w-full rounded-md bg-teal-500 hover:bg-teal-600 text-gray-950 border-none transition-colors duration-300">
+                    View Details
+                  </button>
+                </Link>
+              </div>
+            </div>
+          ))}
+
+          {/* "View All Projects" button for Home Page */}
           {isHomePage && (
-            <div className=" shadow-custom-inset hover:shadow-custom-outset border-[1px] border-red-950 flex justify-center cursor-pointer rounded-lg overflow-hidden">
+            <div className="relative h-full w-full flex items-center justify-center overflow-hidden rounded-lg shadow-xl transition-all duration-300 transform hover:scale-105 hover:shadow-2xl col-span-1 card-ui">
               <Link
                 to="/projects"
-                className="flex flex-col items-center justify-center cursor-pointer rounded-lg overflow-hidden p-6"
+                className=" h-full w-full flex flex-col items-center justify-center p-6 transition-all duration-300"
               >
-                <FaArrowRight className="h-12 w-12 mb-4 text-red-700" />
-                <span className="text-xl font-bold text-center">
+                <FaArrowRight className="h-12 w-12 mb-4 text-teal-500" />
+                <span className="text-xl font-semibold text-white text-center">
                   View All Projects
                 </span>
               </Link>
