@@ -5,6 +5,7 @@ import { User } from "firebase/auth";
 import { setItemInLocalStore } from "../utils/localStore";
 import { UserContext } from "../context/UserContextProvider";
 import { Link, useNavigate } from "react-router-dom";
+import { ToastContainer, toast } from "react-toastify";
 
 interface FormData {
   email: string;
@@ -26,11 +27,7 @@ const Login: React.FC = () => {
   const [formData, setFormData] = useState<FormData>(initialFormData);
   const [errors, setErrors] = useState<Errors>({});
   const [submitBtnDisability, setSubmitBtnDisability] = useState(false);
-  const [toastVisibility, setToastVisibility] = useState<"hidden" | "flex">(
-    "hidden"
-  );
   const navigate = useNavigate();
-  const [toastMessage, setToastMessage] = useState("");
   if (userState.user && userState.user.email) {
     navigate("/manage-team");
   }
@@ -63,11 +60,7 @@ const Login: React.FC = () => {
     } catch (error) {
       console.error("Error logging in:", error);
       const errorMessage = handleLoginError(error);
-      setToastMessage(errorMessage);
-      setToastVisibility("flex");
-      setTimeout(() => {
-        setToastVisibility("hidden");
-      }, 3000);
+      toast.error(errorMessage);
     }
     setSubmitBtnDisability(false);
   };
@@ -80,6 +73,9 @@ const Login: React.FC = () => {
 
   return (
     <div className="h-full min-h-screen w-screen flex flex-col justify-center items-center ">
+      <ToastContainer
+        theme="dark"
+      />
       <Link to="/" className="self-end mr-8">
         <button className="btn btn-neutral rounded-md bg-teal-500 hover:bg-teal-600 text-gray-950">Home</button>
       </Link>
@@ -88,7 +84,7 @@ const Login: React.FC = () => {
           id="back-div"
           className="border-8 border-transparent rounded-[26px] m-4 shadow-lg"
         >
-          <div className="border-[20px] border-transparent rounded-[20px] shadow-lg xl:p-10 2xl:p-10 lg:p-10 md:p-10 sm:p-2 m-2 card-ui">
+          <div className=" p-6 md:p-8 card-ui">
             <h1 className="pt-8 pb-6 font-bold text-white text-5xl text-center">
               Log in
             </h1>
@@ -139,11 +135,6 @@ const Login: React.FC = () => {
               </button>
             </form>
           </div>
-        </div>
-      </div>
-      <div className={`toast ${toastVisibility}`}>
-        <div className="alert alert-error rounded-lg">
-          <span className="text-gray-50">{toastMessage}</span>
         </div>
       </div>
     </div>

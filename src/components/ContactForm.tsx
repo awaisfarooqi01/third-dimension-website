@@ -100,7 +100,7 @@ const ContactForm: React.FC = () => {
   };
 
   return (
-    <div className="p-6">
+    <div className="p-0">
       <ToastContainer theme="dark" />
       <form onSubmit={handleSubmit}>
         <div className="mb-6">

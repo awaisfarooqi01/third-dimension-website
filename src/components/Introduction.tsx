@@ -1,4 +1,6 @@
-import animeVideo from "../assets/videos/main-animation.mp4";
+// import animeVideo from "../assets/videos/main-animation.mp4";
+const animeVideo =
+  "https://firebasestorage.googleapis.com/v0/b/the-3rd-dimension.appspot.com/o/pageAnimationStatic%2Fmain-animation.mp4?alt=media&token=48731c87-6221-44cd-918c-669d1b28e874";
 
 const Introduction = () => {
   return (
@@ -10,10 +12,13 @@ const Introduction = () => {
       <div className="md:w-1/2 mb-8 md:mb-0 animate-fadeIn">
         <h1 className="text-4xl md:text-6xl font-extrabold text-white mb-6 leading-tight">
           Welcome to{" "}
-          <span className="text-blue-400 font-serif italic">The 3rd Dimension</span>
+          <span className="text-blue-400 font-serif italic">
+            The 3rd Dimension
+          </span>
         </h1>
         <p className="text-lg md:text-2xl text-gray-300 leading-relaxed">
-          We bring your stories to life with cutting-edge technology and creative artistry.
+          We bring your stories to life with cutting-edge technology and
+          creative artistry.
         </p>
       </div>
 
